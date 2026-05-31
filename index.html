@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎀 Quà 1/6 cho Lùnnn 🎀</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffb6c1,#ffd6e7);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+overflow-x:hidden;
+}
+
+.card{
+background:white;
+width:100%;
+max-width:700px;
+padding:30px;
+border-radius:25px;
+box-shadow:0 10px 35px rgba(0,0,0,.15);
+text-align:center;
+animation:fadeIn .8s;
+}
+
+.hidden{
+display:none;
+}
+
+h1,h2{
+color:#ff4f8b;
+margin-bottom:15px;
+}
+
+p{
+line-height:1.7;
+}
+
+button{
+background:#ff4f8b;
+color:white;
+border:none;
+padding:12px 24px;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+margin-top:20px;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+input{
+padding:12px;
+width:80%;
+border-radius:12px;
+border:1px solid #ddd;
+margin-top:15px;
+}
+
+.hearts{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+margin-top:20px;
+}
+
+.heart{
+font-size:45px;
+cursor:pointer;
+transition:.3s;
+}
+
+.heart:hover{
+transform:scale(1.2);
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:15px;
+margin-top:20px;
+}
+
+.gallery img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:15px;
+cursor:pointer;
+transition:.3s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+.popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.85);
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+.popup img{
+max-width:90%;
+max-height:90%;
+border-radius:20px;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.fall{
+position:fixed;
+top:-20px;
+font-size:24px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="nhac.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+<div id="s1">
+<h1>🎁 Quà Quốc Tế Thiếu Nhi 🎁</h1>
+<p>Dành riêng cho bé Lùnnn ❤️</p>
+<button onclick="startGift()">Mở quà</button>
+</div>
+
+<div id="s2" class="hidden">
+<h2>🔐 Mật khẩu bí mật</h2>
+<p>Người đẹp trai nhất thế giới tên là gì?</p>
+<input id="pass">
+<br>
+<button onclick="checkPass()">Xác nhận</button>
+<p id="err"></p>
+</div>
+
+<div id="s3" class="hidden">
+<h2>❤️ Chọn trái tim đúng đi nè</h2>
+
+<div class="hearts">
+<div class="heart" onclick="wrong()">❤️</div>
+<div class="heart" onclick="wrong()">❤️</div>
+<div class="heart" onclick="wrong()">❤️</div>
+<div class="heart" onclick="wrong()">❤️</div>
+<div class="heart" onclick="correct()">💖</div>
+<div class="heart" onclick="wrong()">❤️</div>
+<div class="heart" onclick="wrong()">❤️</div>
+<div class="heart" onclick="wrong()">❤️</div>
+<div class="heart" onclick="wrong()">❤️</div>
+</div>
+
+<p id="heartMsg"></p>
+</div>
+
+<div id="s4" class="hidden">
+<h2>💌 Thư gửi Lùnnn</h2>
+<p id="typing"></p>
+<button onclick="next('s4','s5')">Xem ảnh nè 📸</button>
+</div>
+
+<div id="s5" class="hidden">
+<h2>📸 Album của chúng mình</h2>
+
+<div class="gallery">
+<img src="anh1.jpg" onclick="show(this.src)">
+<img src="anh2.jpg" onclick="show(this.src)">
+<img src="anh3.jpg" onclick="show(this.src)">
+<img src="anh4.jpg" onclick="show(this.src)">
+<img src="anh5.jpg" onclick="show(this.src)">
+</div>
+
+<button onclick="next('s5','s6')">Đọc lời chúc ❤️</button>
+
+</div>
+
+<div id="s6" class="hidden">
+<h2>🎀 Chúc mừng 1/6 🎀</h2>
+
+<p>
+Chúc em bé Lùnnn của anh có một ngày 1/6 thật vui vẻ ❤️
+<br><br>
+Dù đã lớn nhưng trong mắt anh em vẫn luôn là cô bé đáng yêu nhất.
+<br><br>
+Mong em luôn cười thật nhiều, ăn thật ngon, ngủ thật ngoan và gặp thật nhiều điều may mắn.
+<br><br>
+Cảm ơn em vì đã xuất hiện trong cuộc sống của anh.
+<br><br>
+Chúc cho những ngày sau này của chúng mình sẽ có thêm thật nhiều kỷ niệm đẹp nữa 🥰
+<br><br>
+Anh yêu em rất nhiều ❤️
+</p>
+
+<button onclick="finish()">🤗 Nhận 9999 cái ôm</button>
+
+</div>
+
+</div>
+
+<div class="popup" id="popup" onclick="hidePopup()">
+<img id="popupImg">
+</div>
+
+<script>
+
+function startGift(){
+document.getElementById("music").play();
+next('s1','s2');
+}
+
+function next(a,b){
+document.getElementById(a).classList.add("hidden");
+document.getElementById(b).classList.remove("hidden");
+}
+
+function checkPass(){
+
+let value=document.getElementById("pass").value
+.toLowerCase()
+.trim();
+
+if(value.includes("đồng") || value.includes("dong")){
+next('s2','s3');
+}else{
+document.getElementById("err").innerHTML=
+"😝 Sai rồi bé ơi";
+}
+}
+
+function wrong(){
+document.getElementById("heartMsg").innerHTML=
+"Không phải trái tim này 😆";
+}
+
+function correct(){
+
+document.getElementById("heartMsg").innerHTML=
+"Chính xác ❤️";
+
+setTimeout(()=>{
+
+next('s3','s4');
+
+typeText();
+
+},1000);
+}
+
+function typeText(){
+
+let text=
+"Chúc em bé Lùnnn có một ngày thật vui vẻ. Dù lớn rồi nhưng em vẫn luôn là công chúa nhỏ đáng yêu nhất trong lòng anh. Cảm ơn em vì đã luôn ở bên anh ❤️";
+
+let i=0;
+
+let timer=setInterval(()=>{
+
+document.getElementById("typing").innerHTML+=text.charAt(i);
+
+i++;
+
+if(i>=text.length){
+clearInterval(timer);
+}
+
+},40);
+}
+
+function show(src){
+
+document.getElementById("popup").style.display="flex";
+
+document.getElementById("popupImg").src=src;
+}
+
+function hidePopup(){
+document.getElementById("popup").style.display="none";
+}
+
+function finish(){
+
+alert("🤗 +9999 cái ôm đã được gửi tới Lùnnn ❤️");
+
+for(let i=0;i<60;i++){
+
+let heart=document.createElement("div");
+
+heart.className="fall";
+
+heart.innerHTML=
+Math.random()>0.5 ? "❤️" : "🌸";
+
+heart.style.left=
+Math.random()*100+"vw";
+
+heart.style.animationDuration=
+(Math.random()*3+2)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+}
+}
+</script>
+
+</body>
+</html>
